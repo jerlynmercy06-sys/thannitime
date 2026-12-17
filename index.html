@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThanniTime App</title>
+    <style>
+        /* UI Design (தோற்றம்) */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e0f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .app-card {
+            background: white;
+            width: 300px;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 { color: #0277bd; margin-bottom: 5px; }
+        p { color: #555; font-size: 14px; }
+        .count-box {
+            font-size: 48px;
+            font-weight: bold;
+            color: #01579b;
+            margin: 25px 0;
+        }
+        .btn-add {
+            background-color: #0288d1;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            font-size: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        .btn-add:hover { background-color: #01579b; }
+        .btn-reset {
+            background-color: transparent;
+            color: #888;
+            border: 1px solid #ccc;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-card">
+        <h1>💧 ThanniTime</h1>
+        <p>தினமும் 8 கிளாஸ் தண்ணீர் குடியுங்கள்</p>
+        
+        <div class="count-box">
+            <span id="count">0</span> / 8
+        </div>
+
+        <button class="btn-add" onclick="addWater()">+ 1 Glass குடித்தேன்</button>
+        <br>
+        <button class="btn-reset" onclick="resetWater()">Reset</button>
+    </div>
+
+    <script>
+        // ஆப் இயங்கும் விதம் (Logic)
+        let glasses = 0;
+
+        function addWater() {
+            if (glasses < 8) {
+                glasses++;
+                document.getElementById("count").innerText = glasses;
+            } else {
+                alert("சூப்பர்! இன்றைய 8 கிளாஸ் இலக்கை முடித்துவிட்டீர்கள்! 🎉");
+            }
+        }
+
+        function resetWater() {
+            glasses = 0;
+            document.getElementById("count").innerText = glasses;
+        }
+    </script>
+
+</body>
+</html>
